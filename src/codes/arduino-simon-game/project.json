@@ -1,0 +1,7 @@
+{
+  "title": "Simon game with an Arduino Uno R3",
+  "summary": "A simple Simon memory game, from my video \"How to make a simple game with Arduino Uno R3\".",
+  "video": "https://youtu.be/4wPd4NtaNpM",
+  "credit": { "text": "Inspired by Alya Almarzooqi's Arduino LED Memory Game video, with my own improvements.", "url": "https://www.youtube.com/watch?v=MWLp87hFHZ8" },
+  "order": 1
+}
