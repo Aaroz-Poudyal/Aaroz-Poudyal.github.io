@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://aaroz-poudyal.github.io/sitemap.xml
