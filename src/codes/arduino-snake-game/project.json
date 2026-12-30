@@ -1,0 +1,5 @@
+{
+  "title": "Snake game with an Arduino Uno",
+  "summary": "A classic Snake game on an 8x8 MAX7219 LED matrix with an analog joystick and no external libraries.",
+  "order": 2
+}
