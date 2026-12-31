@@ -1,11 +1,11 @@
 // ================================================================
-// Arduino Reaction Time Tester (10-Test Average + 3-Tier Music + Icons)
+// Arduino Reaction Time Tester (5-Round Average, Drop Slowest + 3-Tier Music)
 // - All Red/Green LED code removed (D5 & D6 send no power)
 // - Display rotated 90 degrees anticlockwise (MATRIX_ROTATION = 3)
 // - Button: D2 (INT0 hardware interrupt, INPUT_PULLUP) & D3 (LOW)
 // - Passive buzzer: D4 (black wire, LOW) & D7 (white wire, tone)
-// - Plays 10 valid tests in a row without showing each score
-// - Then shows the average reaction time across all 10 tests:
+// - Plays 5 valid tests in a row without showing each score
+// - Drops the single slowest round, then shows the average of the other 4:
 //   - 1-150 ms:   Loud victory fanfare + flashing star
 //   - 151-199 ms: Smiley face -> thumbs up + encouraging music
 //   - 200 ms+:    Frowning face + "dun dun dun" + sad trombone
@@ -36,7 +36,8 @@ const unsigned long WAIT_MIN_MS  = 1500;
 const unsigned long WAIT_MAX_MS  = 5000;
 const unsigned long TIMEOUT_MS   = 5000;
 
-const byte TOTAL_ROUNDS          = 10;  // Number of valid tests before showing average
+const byte TOTAL_ROUNDS          = 5;    // Number of valid tests per session
+const bool DROP_SLOWEST          = true; // Exclude the single slowest round from average
 const byte RESULT_REPEATS        = 0;   // 0 = repeat infinitely until button press
 const int  SCROLL_DELAY_MS       = 55;  // Lower = faster scroll
 const int  REPEAT_PAUSE_MS       = 300; // Blank pause between repeats (ms)
@@ -555,10 +556,22 @@ void playRound() {
     }
   }
 
+  // Find the single slowest round so it can be excluded from the average
+  byte slowestIdx = 0;
+  for (byte i = 1; i < TOTAL_ROUNDS; i++) {
+    if (timesUs[i] > timesUs[slowestIdx]) slowestIdx = i;
+  }
+
   // All tests complete: compute average in microseconds for accuracy
+  const bool dropSlowest = (DROP_SLOWEST && TOTAL_ROUNDS > 1);
   unsigned long sumUs = 0;
-  for (byte i = 0; i < TOTAL_ROUNDS; i++) sumUs += timesUs[i];
-  unsigned long avgUs = (sumUs + (TOTAL_ROUNDS / 2)) / TOTAL_ROUNDS;
+  byte counted = 0;
+  for (byte i = 0; i < TOTAL_ROUNDS; i++) {
+    if (dropSlowest && i == slowestIdx) continue;
+    sumUs += timesUs[i];
+    counted++;
+  }
+  unsigned long avgUs = (sumUs + (counted / 2)) / counted;
   unsigned long avgMs = (avgUs + 500UL) / 1000UL;
 
   bool isNewBest = (!hasBest || avgMs < bestAvgMs);
@@ -573,9 +586,13 @@ void playRound() {
     Serial.print(i + 1);
     Serial.print(F(": "));
     Serial.print(timesUs[i] / 1000.0, 2);
-    Serial.println(F(" ms"));
+    Serial.print(F(" ms"));
+    if (dropSlowest && i == slowestIdx) Serial.print(F(" [DROPPED - slowest]"));
+    Serial.println();
   }
-  Serial.print(F("Average ("));
+  Serial.print(F("Average (best "));
+  Serial.print(counted);
+  Serial.print(F(" of "));
   Serial.print(TOTAL_ROUNDS);
   Serial.print(F(" tests): "));
   Serial.print(avgUs / 1000.0, 2);
@@ -648,7 +665,7 @@ void setup() {
   delay(250);
   matrixClear();
 
-  Serial.println(F("Reaction Time Tester Ready! (10 tests -> average | <=150 Victory, 151-199 Smile+ThumbsUp, 200+ Dun Dun Dun)"));
+  Serial.println(F("Reaction Time Tester Ready! (5 tests, slowest dropped -> average | <=150 Victory, 151-199 Smile+ThumbsUp, 200+ Dun Dun Dun)"));
 }
 
 void loop() {

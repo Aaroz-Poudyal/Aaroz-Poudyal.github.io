@@ -4,13 +4,13 @@
 <meta charset="utf-8">
 <title>Reaction time tester with an Arduino Uno | Aaroz Poudyal</title>
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="description" content="A 10-test average reaction time tester on an 8x8 MAX7219 LED matrix with a passive buzzer, icons, and 3-tier music.">
+<meta name="description" content="A 5-round reaction time tester (slowest dropped) on an 8x8 MAX7219 LED matrix with a passive buzzer, icons, and 3-tier music.">
 <link rel="canonical" href="https://aaroz-poudyal.github.io/codes/arduino-reaction-time-tester.html">
 <meta property="og:url" content="https://aaroz-poudyal.github.io/codes/arduino-reaction-time-tester.html">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="en_AU">
 <meta property="og:title" content="Reaction time tester with an Arduino Uno | Aaroz Poudyal">
-<meta property="og:description" content="A 10-test average reaction time tester on an 8x8 MAX7219 LED matrix with a passive buzzer, icons, and 3-tier music.">
+<meta property="og:description" content="A 5-round reaction time tester (slowest dropped) on an 8x8 MAX7219 LED matrix with a passive buzzer, icons, and 3-tier music.">
 <meta property="og:image" content="https://aaroz-poudyal.github.io/img/Aaroz-Poudyal.jpg">
 <meta name="theme-color" content="#163d46">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23ff8a5c'/%3E%3Cpath d='M7 22h18M9 16h14M12 10h8' stroke='%233a1204' stroke-width='4' stroke-linecap='round'/%3E%3C/svg%3E">
@@ -20,14 +20,14 @@
 <body>
 <a class="skip" href="#main">Skip to content</a>
 <header class="bar"><a href="../index.html">Aaroz Poudyal</a><nav aria-label="Main"><a href="../index.html">Home</a><a href="../codes.html" aria-current="page">Codes</a><a href="../3d-printing.html">3D printing</a></nav></header>
-<main id="main"><section class="band top"><p><a href="../codes.html">Back to all code</a></p><h1>Reaction time tester with an Arduino Uno</h1><p class="lead">A 10-test average reaction time tester on an 8x8 MAX7219 LED matrix with a passive buzzer, icons, and 3-tier music.</p><div class="codebar"><span>Reaction_time_tester.ino</span><button class="btn tonal" type="button" data-copy="code0">Copy code</button></div><pre tabindex="0"><code id="code0">// ================================================================
-// Arduino Reaction Time Tester (10-Test Average + 3-Tier Music + Icons)
+<main id="main"><section class="band top"><p><a href="../codes.html">Back to all code</a></p><h1>Reaction time tester with an Arduino Uno</h1><p class="lead">A 5-round reaction time tester (slowest dropped) on an 8x8 MAX7219 LED matrix with a passive buzzer, icons, and 3-tier music.</p><div class="codebar"><span>Reaction_time_tester.ino</span><button class="btn tonal" type="button" data-copy="code0">Copy code</button></div><pre tabindex="0"><code id="code0">// ================================================================
+// Arduino Reaction Time Tester (5-Round Average, Drop Slowest + 3-Tier Music)
 // - All Red/Green LED code removed (D5 &#38; D6 send no power)
 // - Display rotated 90 degrees anticlockwise (MATRIX_ROTATION = 3)
 // - Button: D2 (INT0 hardware interrupt, INPUT_PULLUP) &#38; D3 (LOW)
 // - Passive buzzer: D4 (black wire, LOW) &#38; D7 (white wire, tone)
-// - Plays 10 valid tests in a row without showing each score
-// - Then shows the average reaction time across all 10 tests:
+// - Plays 5 valid tests in a row without showing each score
+// - Drops the single slowest round, then shows the average of the other 4:
 //   - 1-150 ms:   Loud victory fanfare + flashing star
 //   - 151-199 ms: Smiley face -&#62; thumbs up + encouraging music
 //   - 200 ms+:    Frowning face + &#34;dun dun dun&#34; + sad trombone
@@ -58,7 +58,8 @@ const unsigned long WAIT_MIN_MS  = 1500;
 const unsigned long WAIT_MAX_MS  = 5000;
 const unsigned long TIMEOUT_MS   = 5000;
 
-const byte TOTAL_ROUNDS          = 10;  // Number of valid tests before showing average
+const byte TOTAL_ROUNDS          = 5;    // Number of valid tests per session
+const bool DROP_SLOWEST          = true; // Exclude the single slowest round from average
 const byte RESULT_REPEATS        = 0;   // 0 = repeat infinitely until button press
 const int  SCROLL_DELAY_MS       = 55;  // Lower = faster scroll
 const int  REPEAT_PAUSE_MS       = 300; // Blank pause between repeats (ms)
@@ -577,10 +578,22 @@ void playRound() {
     }
   }
 
+  // Find the single slowest round so it can be excluded from the average
+  byte slowestIdx = 0;
+  for (byte i = 1; i &#60; TOTAL_ROUNDS; i++) {
+    if (timesUs[i] &#62; timesUs[slowestIdx]) slowestIdx = i;
+  }
+
   // All tests complete: compute average in microseconds for accuracy
+  const bool dropSlowest = (DROP_SLOWEST &#38;&#38; TOTAL_ROUNDS &#62; 1);
   unsigned long sumUs = 0;
-  for (byte i = 0; i &#60; TOTAL_ROUNDS; i++) sumUs += timesUs[i];
-  unsigned long avgUs = (sumUs + (TOTAL_ROUNDS / 2)) / TOTAL_ROUNDS;
+  byte counted = 0;
+  for (byte i = 0; i &#60; TOTAL_ROUNDS; i++) {
+    if (dropSlowest &#38;&#38; i == slowestIdx) continue;
+    sumUs += timesUs[i];
+    counted++;
+  }
+  unsigned long avgUs = (sumUs + (counted / 2)) / counted;
   unsigned long avgMs = (avgUs + 500UL) / 1000UL;
 
   bool isNewBest = (!hasBest || avgMs &#60; bestAvgMs);
@@ -595,9 +608,13 @@ void playRound() {
     Serial.print(i + 1);
     Serial.print(F(&#34;: &#34;));
     Serial.print(timesUs[i] / 1000.0, 2);
-    Serial.println(F(&#34; ms&#34;));
+    Serial.print(F(&#34; ms&#34;));
+    if (dropSlowest &#38;&#38; i == slowestIdx) Serial.print(F(&#34; [DROPPED - slowest]&#34;));
+    Serial.println();
   }
-  Serial.print(F(&#34;Average (&#34;));
+  Serial.print(F(&#34;Average (best &#34;));
+  Serial.print(counted);
+  Serial.print(F(&#34; of &#34;));
   Serial.print(TOTAL_ROUNDS);
   Serial.print(F(&#34; tests): &#34;));
   Serial.print(avgUs / 1000.0, 2);
@@ -670,7 +687,7 @@ void setup() {
   delay(250);
   matrixClear();
 
-  Serial.println(F(&#34;Reaction Time Tester Ready! (10 tests -&#62; average | &#60;=150 Victory, 151-199 Smile+ThumbsUp, 200+ Dun Dun Dun)&#34;));
+  Serial.println(F(&#34;Reaction Time Tester Ready! (5 tests, slowest dropped -&#62; average | &#60;=150 Victory, 151-199 Smile+ThumbsUp, 200+ Dun Dun Dun)&#34;));
 }
 
 void loop() {
