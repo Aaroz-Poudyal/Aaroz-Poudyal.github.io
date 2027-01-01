@@ -4,10 +4,10 @@
 /* Material-style colour roles. Change the look of the whole site here. */
 :root{
   color-scheme:dark;
-  --surface:#0c2a31; --surface-low:#08222a; --surface-high:#163d46; --surface-top:#1f4d57;
-  --on-surface:#e9f3f2; --on-variant:#b4cdcf; --outline:#5f858a;
-  --primary:#ff8a5c; --on-primary:#3a1204;
-  --secondary:#8edfd6; --on-secondary:#05302f;
+  --surface:#00d0ff; --surface-low:#08222a; --surface-high:#163d46; --surface-top:#1f4d57;
+  --on-surface:#ff8c00; --on-variant:#b4cdcf; --outline:#5f858a;
+  --primary:#010416; --on-primary:#3a1204;
+  --secondary:#1a02f7; --on-secondary:#05302f;
   --radius:28px;
 }
 *{box-sizing:border-box;min-width:0}
