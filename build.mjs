@@ -36,7 +36,7 @@ const hero = (root) => {
   const pic = photo
     ? `<img class="ghost" src="${root}img/${photo}" alt=""><img class="print" src="${root}img/${photo}" alt="${esc(site.photoAlt)}" fetchpriority="high">`
     : draw('ghost', true) + draw('print', false) + '<span class="note">Photo of Aaroz goes here</span>';
-  return `<div class="stage">${pic}<div class="gantry"><div class="rail"></div><svg class="nozzle" viewBox="0 0 52 56" aria-hidden="true"><path d="M4 0h44v30H4z" fill="#b4cdcf"/><path d="M4 0h12v30H4z" fill="#e9f3f2"/><path d="M14 30h24l-8 16h-8z" fill="#ff8a5c"/><path d="M22 46h8v4h-8z" fill="#ffd9c7"/></svg></div></div><div class="bed"></div>`;
+  return `<div class="stage">${pic}<div class="gantry"><div class="rail"></div><svg class="nozzle" viewBox="0 0 52 56" aria-hidden="true"><path d="M4 0h44v30H4z" fill="#9daab8"/><path d="M4 0h12v30H4z" fill="#f0f6fc"/><path d="M14 30h24l-8 16h-8z" fill="#38bdf8"/><path d="M22 46h8v4h-8z" fill="#bae6fd"/></svg></div></div><div class="bed"></div>`;
 };
 
 const projects = readdirSync(at('src/codes'), { withFileTypes: true }).filter((d) => d.isDirectory())
@@ -44,7 +44,7 @@ const projects = readdirSync(at('src/codes'), { withFileTypes: true }).filter((d
     files: existsSync(at(`src/codes/${d.name}/files`)) ? readdirSync(at(`src/codes/${d.name}/files`)).filter((f) => f !== 'README.txt' && !f.startsWith('.')) : [] }))
   .sort((a, b) => a.order - b.order);
 
-const codeList = (root) => `<ul class="projects">${projects.map((p) => `<li><a href="${root}codes/${p.slug}.html"><svg viewBox="0 0 56 56" aria-hidden="true"><rect width="56" height="56" rx="16" fill="#8edfd6"/><path d="M22 18 12 28l10 10M34 18l10 10-10 10" fill="none" stroke="#05302f" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg><div><h3>${esc(p.title)}</h3><p>${esc(p.summary)}${p.files.length ? '' : ' Code coming soon.'}</p></div><span class="btn tonal go">Open</span></a></li>`).join('')}</ul>`;
+const codeList = (root) => `<ul class="projects">${projects.map((p) => `<li><a href="${root}codes/${p.slug}.html"><svg viewBox="0 0 56 56" aria-hidden="true"><rect width="56" height="56" rx="16" fill="#17273d"/><path d="M22 18 12 28l10 10M34 18l10 10-10 10" fill="none" stroke="#38bdf8" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg><div><h3>${esc(p.title)}</h3><p>${esc(p.summary)}${p.files.length ? '' : ' Code coming soon.'}</p></div><span class="btn tonal go">Open</span></a></li>`).join('')}</ul>`;
 
 const mail = `mailto:${site.email}`;
 const parts = (root) => ({
@@ -84,8 +84,8 @@ ${live && !page.noindex ? '' : '<meta name="robots" content="noindex">\n'}${url 
 <meta property="og:locale" content="en_AU">
 <meta property="og:title" content="${esc(page.title)}">
 <meta property="og:description" content="${esc(page.description)}">
-${url && photo ? `<meta property="og:image" content="${base}/img/${photo}">\n` : ''}<meta name="theme-color" content="#163d46">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23ff8a5c'/%3E%3Cpath d='M7 22h18M9 16h14M12 10h8' stroke='%233a1204' stroke-width='4' stroke-linecap='round'/%3E%3C/svg%3E">
+${url && photo ? `<meta property="og:image" content="${base}/img/${photo}">\n` : ''}<meta name="theme-color" content="#161b22">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%2338bdf8'/%3E%3Cpath d='M7 22h18M9 16h14M12 10h8' stroke='%23062134' stroke-width='4' stroke-linecap='round'/%3E%3C/svg%3E">
 <link rel="preload" href="${root}fonts/roboto-flex.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="${root}style.css">
 ${data ? `<script type="application/ld+json">${JSON.stringify(data).replace(/</g, '\\u003c')}</script>\n` : ''}</head>
