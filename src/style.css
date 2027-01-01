@@ -118,3 +118,86 @@ footer a{color:var(--on-surface);margin-right:20px;display:inline-block;padding:
 }
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 .credit{margin-top:24px;color:var(--on-variant)}
+
+/* Subtle neon glow + gentle brightness flicker for all clickable elements */
+:root{
+  --glow-blue:90,169,255;
+  --glow-orange:251,146,60;
+}
+.bar>a,.head a,main p a:not(.btn),footer a{
+  text-shadow:0 0 8px rgba(var(--glow-blue),.48);
+}
+.bar nav a{
+  border:1px solid rgba(var(--glow-blue),.3);
+  box-shadow:0 0 8px rgba(var(--glow-blue),.2),inset 0 0 6px rgba(var(--glow-blue),.08);
+}
+.bar nav a[aria-current]{
+  border-color:var(--primary);
+  box-shadow:0 0 12px rgba(var(--glow-blue),.65),0 0 24px rgba(var(--glow-blue),.32);
+}
+.btn{
+  box-shadow:0 0 12px rgba(var(--glow-blue),.55),0 0 24px rgba(var(--glow-blue),.25);
+}
+.btn.tonal{
+  border-color:rgba(var(--glow-blue),.55);
+  box-shadow:0 0 10px rgba(var(--glow-blue),.3),inset 0 0 8px rgba(var(--glow-blue),.1);
+}
+.btn.dark{
+  box-shadow:0 0 14px rgba(var(--glow-orange),.65),0 0 28px rgba(var(--glow-orange),.32);
+}
+.projects a{
+  border-color:rgba(var(--glow-orange),.5);
+  box-shadow:0 0 12px rgba(var(--glow-orange),.24),0 0 26px rgba(var(--glow-blue),.14),inset 0 0 10px rgba(var(--glow-orange),.06);
+}
+.elements a{
+  border-color:rgba(var(--glow-blue),.45);
+  box-shadow:0 0 10px rgba(var(--glow-blue),.24),inset 0 0 8px rgba(var(--glow-blue),.08);
+}
+.elements .space a{box-shadow:0 0 12px rgba(147,197,253,.48),0 0 22px rgba(var(--glow-blue),.22)}
+.elements .making a{box-shadow:0 0 12px rgba(var(--glow-orange),.52),0 0 22px rgba(var(--glow-orange),.26)}
+.elements .chem a{box-shadow:0 0 12px rgba(125,211,252,.48),0 0 22px rgba(var(--glow-blue),.22)}
+
+@media(prefers-reduced-motion:no-preference){
+  @keyframes neonFlicker{
+    0%,100%{filter:brightness(1.06) saturate(1.06)}
+    18%{filter:brightness(0.95) saturate(1)}
+    22%{filter:brightness(1.13) saturate(1.1)}
+    26%{filter:brightness(0.97) saturate(1.02)}
+    52%{filter:brightness(1.08) saturate(1.06)}
+    68%{filter:brightness(0.93) saturate(1)}
+    72%{filter:brightness(1.11) saturate(1.08)}
+    86%{filter:brightness(1.01) saturate(1.03)}
+  }
+  @keyframes neonTextFlicker{
+    0%,100%{filter:brightness(1.06);text-shadow:0 0 10px rgba(var(--glow-blue),.62),0 0 18px rgba(var(--glow-blue),.26)}
+    20%{filter:brightness(0.94);text-shadow:0 0 5px rgba(var(--glow-blue),.34)}
+    24%{filter:brightness(1.13);text-shadow:0 0 12px rgba(var(--glow-blue),.78),0 0 22px rgba(var(--glow-blue),.36)}
+    58%{filter:brightness(1.04);text-shadow:0 0 9px rgba(var(--glow-blue),.52)}
+    74%{filter:brightness(0.95);text-shadow:0 0 6px rgba(var(--glow-blue),.36)}
+    79%{filter:brightness(1.11);text-shadow:0 0 11px rgba(var(--glow-blue),.7)}
+  }
+  .btn{animation:neonFlicker 4.2s ease-in-out infinite}
+  .btn.dark{animation:neonFlicker 3.7s ease-in-out -.6s infinite}
+  .bar nav a{animation:neonFlicker 4.8s ease-in-out infinite}
+  .bar nav a:nth-child(2){animation-delay:-1.4s}
+  .bar nav a:nth-child(3){animation-delay:-2.9s}
+  .projects a{animation:neonFlicker 4.6s ease-in-out infinite}
+  .projects li:nth-child(2) a{animation-delay:-1.7s}
+  .projects li:nth-child(3) a{animation-delay:-3.1s}
+  .elements a{animation:neonFlicker 5.1s ease-in-out infinite}
+  .elements li:nth-child(2n) a{animation-delay:-1.3s}
+  .elements li:nth-child(3n) a{animation-delay:-2.7s}
+  .elements li:nth-child(4n) a{animation-delay:-3.9s}
+  .bar>a,.head a,main p a:not(.btn),footer a{
+    animation:neonTextFlicker 4.5s ease-in-out infinite;
+  }
+  .bar>a{animation-delay:-0.9s}
+  footer a:nth-child(even){animation-delay:-2.2s}
+  .btn:hover,.bar nav a:hover,.projects a:hover,.elements a:hover{
+    animation:none;filter:brightness(1.12) saturate(1.1);
+  }
+  .btn:hover{box-shadow:0 0 16px rgba(var(--glow-blue),.8),0 0 32px rgba(var(--glow-blue),.42)}
+  .btn.dark:hover{box-shadow:0 0 18px rgba(var(--glow-orange),.85),0 0 34px rgba(var(--glow-orange),.45)}
+  .projects a:hover{box-shadow:0 0 18px rgba(var(--glow-orange),.58),0 0 32px rgba(var(--glow-blue),.3)}
+  .elements a:hover{box-shadow:0 0 16px rgba(var(--glow-orange),.52),0 0 28px rgba(var(--glow-blue),.3)}
+}
