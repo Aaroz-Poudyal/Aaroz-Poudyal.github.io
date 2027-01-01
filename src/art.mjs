@@ -25,9 +25,9 @@ const vase = (t) => 46 + 26 * sin(t * PI * 1.35 + 0.5) + 10 * t;
 const lamp = (t) => (t < 0.72 ? 22 + 58 * sin((t / 0.72) * PI * 0.62) : t < 0.8 ? 26 : 26 + (t - 0.8) * 190);
 const bumper = (t) => 70 + 9 * sin(t * PI * 9);
 
-export const shelf = () => `<svg viewBox="0 0 560 330" role="img" aria-label="Drawing of three 3D prints: a gold vase, a foggy white lamp and a black flexible bumper"><path d="M0 290h560v40H0z" fill="#0b1220"/><g fill="#1e3a5f"><ellipse cx="128" cy="292" rx="96" ry="13"/><ellipse cx="306" cy="292" rx="92" ry="13"/><ellipse cx="466" cy="292" rx="92" ry="13"/></g>${stack({ cx: 110, top: 40, bottom: 284, layers: 40, half: vase, finish: 'gold' })}<ellipse cx="110" cy="40" rx="${vase(0) - 6}" ry="7" fill="#5c3806"/>${stack({ cx: 288, top: 84, bottom: 284, layers: 34, half: lamp, finish: 'petg', opacity: 0.94 })}${stack({ cx: 450, top: 172, bottom: 282, layers: 18, half: bumper, finish: 'tpu' })}<ellipse cx="450" cy="172" rx="54" ry="8" fill="#050708"/></svg>`;
+export const shelf = () => `<svg viewBox="0 0 560 330" role="img" aria-label="Drawing of three 3D prints: a gold vase, a foggy white lamp and a black flexible bumper"><path d="M0 290h560v40H0z" fill="#172c4a"/><g fill="#335b91"><ellipse cx="128" cy="292" rx="96" ry="13"/><ellipse cx="306" cy="292" rx="92" ry="13"/><ellipse cx="466" cy="292" rx="92" ry="13"/></g>${stack({ cx: 110, top: 40, bottom: 284, layers: 40, half: vase, finish: 'gold' })}<ellipse cx="110" cy="40" rx="${vase(0) - 6}" ry="7" fill="#5c3806"/>${stack({ cx: 288, top: 84, bottom: 284, layers: 34, half: lamp, finish: 'petg', opacity: 0.94 })}${stack({ cx: 450, top: 172, bottom: 282, layers: 18, half: bumper, finish: 'tpu' })}<ellipse cx="450" cy="172" rx="54" ry="8" fill="#050708"/></svg>`;
 
-export const swatch = (finish) => `<svg viewBox="0 0 360 170" aria-hidden="true"><path d="M0 0h360v170H0z" fill="#0f172a"/>${stack({ cx: 180, top: 34, bottom: 230, layers: 24, half: () => 190, finish, sag: 0.1, opacity: finish === 'petg' ? 0.82 : 1 })}</svg>`;
+export const swatch = (finish) => `<svg viewBox="0 0 360 170" aria-hidden="true"><path d="M0 0h360v170H0z" fill="#1b2940"/>${stack({ cx: 180, top: 34, bottom: 230, layers: 24, half: () => 190, finish, sag: 0.1, opacity: finish === 'petg' ? 0.82 : 1 })}</svg>`;
 
 // Head and shoulders, shown until the real photo is added.
 export const bust = () => {
