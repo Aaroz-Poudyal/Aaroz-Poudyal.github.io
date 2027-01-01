@@ -10,14 +10,14 @@ const base = site.siteUrl.replace(/\/$/, '');
 const live = base && !site.draft;
 
 const channels = [
-  ['Ve', 'Veritasium', 'Science and engineering', 'https://www.youtube.com/@veritasium', ''],
-  ['Mr', 'Mark Rober', 'Engineering builds', 'https://www.youtube.com/c/MarkRober/videos', ''],
-  ['Al', 'The Action Lab', 'Experiments', 'https://www.youtube.com/channel/UC1VLQPn9cYSqx8plbk9RxxQ/videos', ''],
-  ['Nr', 'NileRed', 'Chemistry', 'https://www.youtube.com/c/nilered', 'chem'],
-  ['Ck', 'CNC Kitchen', '3D printing', 'https://www.youtube.com/@CNCKitchen', 'making'],
-  ['Mm', "Maker's Muse", '3D printing', 'https://www.youtube.com/@MakersMuse', 'making'],
-  ['Hi', 'Huge If True', 'Tech, by Cleo Abram', 'https://www.youtube.com/@CleoAbram', ''],
-  ['St', 'StarTalk', 'Space, with Neil deGrasse Tyson', 'https://www.youtube.com/startalk', 'space'],
+  ['Ve', 'Veritasium', 'Science and engineering', 'https://www.youtube.com/@veritasium', 'blue'],
+  ['Mr', 'Mark Rober', 'Engineering builds', 'https://www.youtube.com/c/MarkRober/videos', 'orange'],
+  ['Al', 'The Action Lab', 'Experiments', 'https://www.youtube.com/channel/UC1VLQPn9cYSqx8plbk9RxxQ/videos', 'orange'],
+  ['Nr', 'NileRed', 'Chemistry', 'https://www.youtube.com/c/nilered', 'blue'],
+  ['Ck', 'CNC Kitchen', '3D printing', 'https://www.youtube.com/@CNCKitchen', 'orange'],
+  ['Mm', "Maker's Muse", '3D printing', 'https://www.youtube.com/@MakersMuse', 'blue'],
+  ['Hi', 'Huge If True', 'Tech, by Cleo Abram', 'https://www.youtube.com/@CleoAbram', 'blue'],
+  ['St', 'StarTalk', 'Space, with Neil deGrasse Tyson', 'https://www.youtube.com/startalk', 'orange'],
 ];
 const materials = [
   ['tpu', 'Black TPU', 'Tough and bendable. Good for phone cases, drone mounts and protective bumpers.'],

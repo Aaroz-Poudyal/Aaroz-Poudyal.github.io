@@ -81,9 +81,8 @@ svg{display:block;max-width:100%}
 .elements b{font-size:clamp(38px,4.4vw,54px);line-height:1.05;font-stretch:125%;font-weight:750}
 .elements strong{margin-top:auto;line-height:1.25;overflow-wrap:anywhere}
 .elements span{font-size:14px;line-height:1.35;opacity:.85}
-.elements .space a{background:#bfdbfe;border-color:#93c5fd;color:#1e3a8a}
-.elements .making a{background:#fed7aa;border-color:#fdba74;color:#431407}
-.elements .chem a{background:#bae6fd;border-color:#7dd3fc;color:#0c4a6e}
+.elements .blue a{background:#bfdbfe;border-color:#60a5fa;color:#1e3a8a}
+.elements .orange a{background:#fed7aa;border-color:#fb923c;color:#431407}
 
 .mail{display:flex;flex-wrap:wrap;gap:12px 20px;align-items:center;margin:24px 0 0;max-width:none}
 .mail a{font-size:clamp(18px,3vw,30px);font-weight:650;overflow-wrap:anywhere}
@@ -153,9 +152,8 @@ footer a{color:var(--on-surface);margin-right:20px;display:inline-block;padding:
   border-color:rgba(var(--glow-blue),.45);
   box-shadow:0 0 10px rgba(var(--glow-blue),.24),inset 0 0 8px rgba(var(--glow-blue),.08);
 }
-.elements .space a{box-shadow:0 0 12px rgba(147,197,253,.48),0 0 22px rgba(var(--glow-blue),.22)}
-.elements .making a{box-shadow:0 0 12px rgba(var(--glow-orange),.52),0 0 22px rgba(var(--glow-orange),.26)}
-.elements .chem a{box-shadow:0 0 12px rgba(125,211,252,.48),0 0 22px rgba(var(--glow-blue),.22)}
+.elements .blue a{box-shadow:0 0 12px rgba(var(--glow-blue),.52),0 0 24px rgba(var(--glow-blue),.24)}
+.elements .orange a{box-shadow:0 0 12px rgba(var(--glow-orange),.55),0 0 24px rgba(var(--glow-orange),.26)}
 
 @media(prefers-reduced-motion:no-preference){
   @keyframes neonFlicker{
@@ -200,4 +198,6 @@ footer a{color:var(--on-surface);margin-right:20px;display:inline-block;padding:
   .btn.dark:hover{box-shadow:0 0 18px rgba(var(--glow-orange),.85),0 0 34px rgba(var(--glow-orange),.45)}
   .projects a:hover{box-shadow:0 0 18px rgba(var(--glow-orange),.58),0 0 32px rgba(var(--glow-blue),.3)}
   .elements a:hover{box-shadow:0 0 16px rgba(var(--glow-orange),.52),0 0 28px rgba(var(--glow-blue),.3)}
+  .elements .blue a:hover{border-color:#93c5fd;box-shadow:0 0 18px rgba(var(--glow-blue),.8),0 0 34px rgba(var(--glow-blue),.42)}
+  .elements .orange a:hover{border-color:#fdba74;box-shadow:0 0 18px rgba(var(--glow-orange),.82),0 0 34px rgba(var(--glow-orange),.44)}
 }
